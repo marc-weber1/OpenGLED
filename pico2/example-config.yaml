@@ -1,0 +1,29 @@
+LED_SETTINGS:
+  GPIO_PIN: 10                  # Pico GPIO number, not the header pin number
+  WIDTH: 144
+  HEIGHT: 1
+  BRIGHTNESS: 32                # 0–255
+  GAMMA_CORRECTION: 1.0          # SBC does not currently apply its gamma setting
+  COLOR_ORDER: GRB              # Wire order; change if the startup sweep colors are wrong
+  FRAME_RATE: 60
+
+AUDIO_SETTINGS:
+  MICROPHONE: T5848             # T5848, INMP441, or NONE (synthetic audio for testing)
+  I2S_SCK_PIN: 18
+  I2S_WS_PIN: 19                 # Must be I2S_SCK_PIN + 1
+  I2S_SD_PIN: 20
+  I2S_SLOT: LEFT                # Match the mic's hardware L/R strap
+  CHANNELS: 1
+  FREQUENCY_BANDS: 4
+  BAND_CUTOFF_FREQUENCIES: [ 20, 250, 1000, 4000, 20000 ]
+  SAMPLE_RATE: 44100
+  SAMPLES_PER_PIXEL: 1024
+  PIXELS_PER_BAND: 144
+  GAIN: 50.0
+
+# Optional: cycle through all compiled effects with a KY-040.
+# ROTARY_ENCODER:
+#   PIN_CLK: 16
+#   PIN_DT: 17
+
+SHADER_FOLDER: shaders         # Relative to this YAML file

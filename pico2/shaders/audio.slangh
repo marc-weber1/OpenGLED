@@ -1,0 +1,20 @@
+// GL-style normalized coordinates and linear filtering over the band history.
+// Each row is a ring: `oldest` is the column corresponding to u=0's first texel.
+int wrapIndex(int index, int length)
+{
+    int wrapped = index % length;
+    return wrapped < 0 ? wrapped + length : wrapped;
+}
+
+float sampleAudio(float* history, int columns, int bands, int oldest, float2 uv)
+{
+    float2 texel = uv * float2(columns, bands) - 0.5;
+    int2 base = int2(floor(texel));
+    float2 fraction = frac(texel);
+    int x0 = wrapIndex(base.x + oldest, columns);
+    int x1 = wrapIndex(base.x + 1 + oldest, columns);
+    int y0 = wrapIndex(base.y, bands) * columns;
+    int y1 = wrapIndex(base.y + 1, bands) * columns;
+    return lerp(lerp(history[y0 + x0], history[y0 + x1], fraction.x),
+                lerp(history[y1 + x0], history[y1 + x1], fraction.x), fraction.y);
+}

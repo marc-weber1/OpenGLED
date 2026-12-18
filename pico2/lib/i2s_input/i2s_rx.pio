@@ -1,0 +1,26 @@
+.program gled_i2s_rx
+.side_set 2                  ; bit 0: SCK, bit 1: WS
+
+; Two instructions per bit. WS changes on the falling edge before the
+; previous slot's last (padding) bit, one clock ahead of the new slot's MSB.
+; The initial dummy bit establishes that delay without shifting into the ISR.
+public start:
+    nop                     side 0b00
+    nop                     side 0b01
+.wrap_target
+    set x, 29               side 0b00
+left_bits:
+    in pins, 1              side 0b01
+    jmp x-- left_bits       side 0b00
+    in pins, 1              side 0b01
+    nop                     side 0b10
+    in pins, 1              side 0b11
+
+    set x, 29               side 0b10
+right_bits:
+    in pins, 1              side 0b11
+    jmp x-- right_bits      side 0b10
+    in pins, 1              side 0b11
+    nop                     side 0b00
+    in pins, 1              side 0b01
+.wrap

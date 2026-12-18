@@ -1,0 +1,13 @@
+.program gled_ws2812
+.side_set 1
+
+; At 8 MHz, 10 PIO clocks per bit: 800 kbit/s.
+; Autopull stalls on the OUT with the pin low after the last pixel.
+.wrap_target
+bitloop:
+    out x, 1               side 0 [3]
+    jmp !x send_zero       side 1 [2]
+    jmp bitloop            side 1 [2]
+send_zero:
+    nop                    side 0 [2]
+.wrap
